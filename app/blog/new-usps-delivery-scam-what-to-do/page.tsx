@@ -64,6 +64,7 @@ export default function BlogPost() {
       
       <RelatedPosts
         posts={[
+    { slug: 'unexpected-package-qr-code-scam', title: "Got a Package You Didn’t Order? Don’t Scan the QR Code" },
     { slug: 'is-this-a-scam', title: 'Is This a Scam? How to Spot Fake Texts, Emails & Calls' },
     { slug: 'three-questions-to-ask-before-you-click', title: 'Three Questions to Ask Before You Click' },
     { slug: 'how-to-spot-fake-bank-texts-in-30-seconds', title: 'Is This Text Really From My Bank? How to Check Safely' }

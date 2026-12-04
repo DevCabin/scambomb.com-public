@@ -9,7 +9,18 @@ export const metadata: Metadata = {
 // Modern blog system - redesigned 2026
 import Link from 'next/link'
 
-const posts = [
+type Post = { slug: string; title: string; description: string; date: string; tag: string; readTime: string; image?: string }
+
+const posts: Post[] = [
+  {
+    slug: 'unexpected-package-qr-code-scam',
+    title: "Got a Package You Didn’t Order? Don’t Scan the QR Code",
+    description: "Got a package you didn’t order with a QR code inside? Learn how to check it safely, spot a brushing scam, and protect your accounts if you already scanned it.",
+    date: '2026-12-03',
+    tag: 'GUIDE',
+    readTime: '3 min read',
+    image: '/blog/unexpected-package-qr-code-scam/unexpected-package-qr-code.jpg',
+  },
   {
     slug: 'area-code-suspicious-647-text-message',
     title: 'Area Code 647 Suspicious Text Message: What It Means',
@@ -184,6 +195,9 @@ export default function BlogPage() {
                   </span>
                 </div>
               </div>
+              {featuredPost.image && (
+                <img src={featuredPost.image} alt="" width={1672} height={941} className="h-auto w-full rounded-xl border border-white/10 lg:w-2/5" />
+              )}
             </div>
           </Link>
         </article>

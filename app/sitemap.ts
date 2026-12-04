@@ -5,6 +5,7 @@ import type { MetadataRoute } from 'next'
 // Blog posts: add each slug here when a new post ships; keep lastmod in sync
 // with the post's <time dateTime> value.
 const BLOG_POSTS: { slug: string; lastmod: string }[] = [
+  { slug: 'unexpected-package-qr-code-scam', lastmod: '2026-12-03' },
   { slug: 'area-code-suspicious-647-text-message', lastmod: '2026-11-16' },
   { slug: 'suspicious-email-paypal', lastmod: '2026-10-28' },
   { slug: 'bank-of-america-phishing-email', lastmod: '2026-10-14' },
@@ -59,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   entries.push({
     url: `${BASE}/blog`,
-    lastModified: new Date('2026-10-28'),
+    lastModified: new Date('2026-12-03'),
     changeFrequency: 'weekly',
     priority: 0.7,
   })
