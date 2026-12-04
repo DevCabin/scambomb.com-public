@@ -40,7 +40,7 @@ export default function BlogPost() {
           <p>The good news: most scams follow the same playbook. Once you know the pattern, you can spot them in seconds.</p>
 
           <h2>The 10-Second Scam Check</h2>
-          <p>Before you click, call, or reply, ask yourself these five questions. If you answer “no” to even one, stop. It&apos;s almost certainly a scam.</p>
+          <p>Before you click, call, or reply, ask yourself these five questions. If you weren’t expecting the message, or you answered yes to any of questions 2–5, pause. Verify it through an app, website, or phone number you already trust.</p>
           <h3>1. Did I expect this message?</h3>
           <p>Real companies don&apos;t send surprise texts about problems you didn&apos;t know existed. If you weren&apos;t expecting a delivery, a fraud alert, or a job offer, be suspicious.</p>
           <p>USPS, for example, does not send unsolicited text messages about package problems. The Postal Service says tracking texts are sent after you request tracking for a specific package. Read the detailed <Link href="/blog/new-usps-delivery-scam-what-to-do">USPS redelivery scam guide</Link> before responding to a fee or address message.</p>
