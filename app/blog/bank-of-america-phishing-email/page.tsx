@@ -311,7 +311,7 @@ export default function BlogPost() {
 
       <RelatedPosts
         posts={[
-    { slug: 'how-to-spot-fake-bank-texts-in-30-seconds', title: 'Is This Text Really From My Bank? How to Check Safely' },
+    { slug: 'how-to-spot-fake-bank-texts-in-30-seconds', title: 'Is This Bank Fraud Alert Real? How to Verify a Text or Call' },
     { slug: 'is-this-a-scam', title: 'Is This a Scam? Spot Fake Texts, Emails & Calls' },
     { slug: 'how-to-talk-to-loved-one-being-scammed', title: 'How to Talk to a Loved One Being Scammed' }
         ]}

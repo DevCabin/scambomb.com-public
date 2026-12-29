@@ -21,7 +21,7 @@ const POSTS = [
   { slug: 'is-this-a-scam', title: 'Is This a Scam? How to Instantly Spot Fake Texts, Emails & Calls' },
   { slug: 'older-adult-fraud-report-2024-2025', title: 'Older Adult Fraud Is Now a Multi-Billion-Dollar Crisis' },
   { slug: 'new-usps-delivery-scam-what-to-do', title: 'Does USPS Charge for Redelivery? How to Spot the Fake Fee Text' },
-  { slug: 'how-to-spot-fake-bank-texts-in-30-seconds', title: 'Is This Text Really From My Bank? How to Check Safely' },
+  { slug: 'how-to-spot-fake-bank-texts-in-30-seconds', title: 'Is This Bank Fraud Alert Real? How to Verify a Text or Call' },
   { slug: 'three-questions-to-ask-before-you-click', title: 'Three Questions to Ask Before You Click' },
 ]
 

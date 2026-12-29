@@ -103,11 +103,11 @@ const posts: Post[] = [
   },
   {
     slug: 'how-to-spot-fake-bank-texts-in-30-seconds',
-    title: 'Is This Text Really From My Bank? How to Check Safely',
-    description: 'Verify a possible bank alert safely, recognize common follow-up tactics, and respond if you already clicked or shared information.',
+    title: 'Is This Bank Fraud Alert Real? How to Verify a Text or Call',
+    description: "Got a suspicious bank fraud alert, text, or call? Learn how to check it safely, protect verification codes, avoid fake safe accounts, and respond if you already paid.",
     date: '2023-11-12',
     tag: 'GUIDE',
-    readTime: '4 min read'
+    readTime: '6 min read'
   },
   {
     slug: 'new-usps-delivery-scam-what-to-do',
