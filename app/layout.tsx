@@ -61,8 +61,9 @@ function UniversalFooter() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-[1fr_0.7fr_0.7fr_1.5fr] gap-6 text-sm">
         <div className="text-center md:text-left">
           <h4 className="font-semibold text-base uppercase tracking-wider">
-            REPORT A <span className="text-[#F5C84C]">PROBLEM</span>
+            GET <span className="text-[#F5C84C]">HELP</span>
           </h4>
+          <p className="mt-2 text-white/75">For immediate scam recovery, start with our <a href="/#recovery" className="text-[#F5C84C] underline">recovery guidance</a>.</p>
           <div className="mt-3">
             <a
               href="/contact"
@@ -73,17 +74,17 @@ function UniversalFooter() {
           </div>
         </div>
         <div className="text-center md:text-left">
-          <h4 className="font-semibold text-base mb-3">Products</h4>
+          <h4 className="font-semibold text-base mb-3">Guides &amp; tools</h4>
           <ul className="mt-2 space-y-3 md:space-y-2 text-white/80">
-            <li><a href="/#how" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">How it works</a></li>
-            <li><a href="/#pricing" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Pricing</a></li>
             <li><a href="/blog" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Blog</a></li>
-            <li><a href="/extension" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Chrome Extension</a></li>
             <li><a href="/resources" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Resources</a></li>
-            <li><a href="/member-signup" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Member Signup</a></li>
-            <li><a href="/credit-unions" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">For Credit Unions</a></li>
             <li><a href="/protect-parents" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Protect Your Parents</a></li>
             <li><a href="/tech-help" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Tech Help</a></li>
+            <li><a href="/credit-unions" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">For Credit Unions</a></li>
+            <li><a href="/#how" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">How it works</a></li>
+            <li><a href="/extension" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Chrome Extension</a></li>
+            <li><a href="/#pricing" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="/member-signup" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Member Signup</a></li>
             <li><a href="/scam-checker-vs-identity-monitoring" className="text-lg md:text-sm font-bold md:font-normal hover:text-white transition-colors">Scam Checker vs. Identity Monitoring</a></li>
           </ul>
         </div>
@@ -103,7 +104,7 @@ function UniversalFooter() {
             Scams keep changing. Stay informed and protect the people you love.
           </p>
           <p className="mt-2 text-white/70 text-sm md:text-xs">
-            Join families getting weekly scam alerts, real stories, and simple protection tips — straight to your inbox.
+            Get scam alerts, real stories, and practical safety tips you can share with family.
           </p>
           <div className="mt-4">
             <a

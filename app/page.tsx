@@ -1,598 +1,285 @@
-'use client';
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { PricingSection } from '../components/PricingSection'
 
-import { useState } from 'react';
-import Script from 'next/script';
-import { PricingSection } from '../components/PricingSection';
+const title = 'ScamBomb | Scam Prevention, Alerts & Recovery Guides'
+const description = 'Find free, practical scam prevention and recovery guidance. Learn to check suspicious texts, emails and calls, protect loved ones, and know what to do next.'
+const checkerUrl = 'https://app.scambomb.com'
+const newsletterUrl = 'https://scambomb.kit.com/6ad7729cf5'
+const recoveryUrl = 'https://consumer.ftc.gov/articles/what-do-if-you-were-scammed'
+const checklistImage = '/resources/is-this-a-scam-checklist/four-steps-before-you-act.png'
+const bankGuide = '/blog/how-to-spot-fake-bank-texts-in-30-seconds'
+const bankEmailGuide = '/blog/bank-of-america-phishing-email'
+const familyGuide = '/blog/how-to-talk-to-loved-one-being-scammed'
+const deliveryGuide = '/blog/new-usps-delivery-scam-what-to-do'
+const aiGuide = 'https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes'
+const wrapper = 'mx-auto max-w-7xl px-5 sm:px-8 lg:px-12'
+const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C84C]'
+const button = 'inline-flex min-h-[48px] items-center justify-center rounded-xl px-5 py-3 text-center font-bold transition-colors ' + focus
+const primary = button + ' bg-[#F5C84C] text-[#0B1324] hover:bg-yellow-200'
+const secondary = button + ' border border-white/30 text-white hover:bg-white/10'
+const textLink = 'font-semibold text-[#F5C84C] underline underline-offset-4 hover:text-yellow-200 ' + focus
 
-const faqItems = [
-  { q: "Do you sell my data?", a: "Short answer: Never.\n\nLong answer: We collect only the bare minimum amount of information to allow this service to function. Any potential scam message that is uploaded for testing, text or image, is NOT stored or logged. It is not used for training purposes. It is certainly not sold. You can rest assured anything you share with us ... is kept between us." },
-  { q: "Does it work on my phone?", a: "Yes, you may use your mobile device to paste messages or even upload a screenshot of a message." },
-  { q: "Can I cancel anytime?", a: "Absolutely. Subscriptions are month-to-month with a \"No strings attached, 'cancel any time for any reason'\" guarantee." },
-  { q: "Is ScamBomb membership more than app access?", a: "Yes. The scam-checking tool is only one part of ScamBomb membership. Paid members also receive monthly scam updates, printable family worksheets, live Zoom workshops, family-protection guides, emerging-scam education, and senior technology guides." },
-  { q: "What happens during the monthly workshop?", a: "Each live Zoom workshop covers current scams, warning signs, practical protection steps, and real-world examples. Members can also ask questions during the live Q&A." },
-  { q: "Are the printable resources included?", a: "Yes. Paid members receive downloadable and printable worksheets, checklists, conversation guides, and family-protection resources as part of their membership." },
-  { q: "What is included with Senior Protection?", a: "Senior Protection includes the complete paid ScamBomb membership at a special locked-in price for adults age 60 and older. It is not a reduced or limited version of the program." },
-];
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    title, description, url: '/', siteName: 'ScamBomb', locale: 'en_US', type: 'website',
+    images: [{ url: '/ScamBomb.com_NEW_brand.png', width: 1274, height: 618, alt: 'ScamBomb' }],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: ['/ScamBomb.com_NEW_brand.png'] },
+}
+
+type IconName = 'bank' | 'message' | 'voice' | 'work' | 'family' | 'shield' | 'link' | 'key' | 'wallet' | 'download' | 'arrow' | 'book'
+function Icon({ name, className = 'h-7 w-7' }: { name: IconName, className?: string }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    bank: <><path d="M3 9h18L12 3 3 9Z"/><path d="M4 21h16M6 10v7m4-7v7m4-7v7m4-7v7M3 18h18"/></>,
+    message: <><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8m-8 4h5"/></>,
+    voice: <><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></>,
+    work: <><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2"/></>,
+    family: <><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/><path d="M9 12h6"/></>,
+    shield: <><path d="M12 3 3 7v6c0 4.5 6 7.7 9 8.5 3-.8 9-4 9-8.5V7l-9-4Z"/><path d="m8 12 3 3 5-6"/></>,
+    link: <><path d="m10 13 4-4M8 15l-2 2a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m4 1 2-2a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="translate(1 0)"/></>,
+    key: <><circle cx="8" cy="8" r="5"/><path d="m12 12 8 8m-4-4 3-3m0 6 3-3"/></>,
+    wallet: <><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18m-4 4h4"/><circle cx="16" cy="13" r=".5"/></>,
+    download: <><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></>,
+    arrow: <><path d="M4 12h15m-6-6 6 6-6 6"/></>,
+    book: <><path d="M4 4h7a2 2 0 0 1 2 2v14a4 4 0 0 0-4-2H4V4Zm16 0h-5a2 2 0 0 0-2 2v14a4 4 0 0 1 4-2h3V4Z"/></>,
+  }
+  return <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
+}
+
+type Topic = { icon: IconName, title: string, copy: string, href: string, action: string, extra?: { href: string, label: string } }
+const topics: Topic[] = [
+  { icon: 'bank', title: 'Bank alerts & impersonation', copy: 'A suspicious purchase, unexpected bank email or fraud-team call.', href: bankGuide, action: 'Verify a bank alert', extra: { href: bankEmailGuide, label: 'Bank of America email guide' } },
+  { icon: 'message', title: 'Suspicious texts & emails', copy: 'Package fees, fake payment requests, and links that just don’t feel right.', href: deliveryGuide, action: 'Spot a fake delivery text', extra: { href: bankEmailGuide, label: 'Recognize phishing emails' } },
+  { icon: 'voice', title: 'AI & voice impersonation', copy: 'A familiar voice claims a loved one is in trouble. Verify through a known number.', href: aiGuide, action: 'FTC: AI family emergency scams' },
+  { icon: 'work', title: 'Job & recruiter scams', copy: 'An unlikely job offer, an impersonated recruiter, or a request for money.', href: '/career-scam-case-study', action: 'Explore the career scam case study' },
+  { icon: 'family', title: 'Help someone you love', copy: 'Start a conversation, check a suspicious request together, and avoid blame.', href: familyGuide, action: 'Learn how to help' },
+  { icon: 'shield', title: 'Already clicked or paid?', copy: 'Practical steps after sharing information, opening a file, or sending money.', href: '#recovery', action: 'Get recovery help now' },
+]
+
+const latestGuides = [
+  { href: bankEmailGuide, tag: 'Email phishing', date: 'Updated Dec 30, 2026', dateTime: '2026-12-30', title: 'How to spot a Bank of America phishing email', copy: 'Verify a suspicious message independently and know what to do if you already clicked.', icon: 'message' as const },
+  { href: bankGuide, tag: 'Bank fraud', date: 'Updated Dec 29, 2026', dateTime: '2026-12-29', title: 'Is this bank fraud alert real?', copy: 'Check a text or call safely without relying on the message’s sender or link.', icon: 'bank' as const },
+  { href: familyGuide, tag: 'Family protection', date: 'Oct 12, 2026', dateTime: '2026-10-12', title: 'How to talk to a loved one being scammed', copy: 'A conversation that keeps the door open and makes the next step easier.', icon: 'family' as const },
+]
+
+const faq = [
+  { q: 'Can I read the guides for free?', a: 'Yes. Public scam guides and free resources are available without creating an account. Optional checking and membership have their own access terms.' },
+  { q: 'What if I cannot tell whether a message is real?', a: 'Do not use links or numbers in the message while you are unsure. Contact the organization or person independently through a trusted channel.' },
+  { q: 'What if I already sent money or shared information?', a: 'Contact the affected bank or payment provider promptly, using verified contact details. Read the recovery guidance above for steps that fit your situation. ScamBomb does not have access to your bank account or guarantee recovery.' },
+  { q: 'Can the ScamBomb checker verify a message for certain?', a: 'No. It provides a second opinion on warning signs and possible next steps, not definitive authentication. Independently confirm important requests with the real organization.' },
+  { q: 'Can I use the checker on my phone?', a: 'Yes. The existing ScamBomb app can analyze text or a screenshot. Remove sensitive information before sharing it.' },
+  { q: 'What is included in paid membership?', a: 'Membership offers additional checking access, education, worksheets, workshops, and family resources. See the membership options above for the current plan details.' },
+  { q: 'How do I find support or cancellation information?', a: 'Visit the Contact page or Terms of Use for support and account information. Existing membership prices and cancellation terms remain unchanged.' },
+]
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+}
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="mb-3 text-sm font-bold tracking-[0.13em] uppercase text-[#F5C84C]">{children}</p>
+}
 
 export default function ScamBombLanding() {
-  const base = "bg-[#0B1324] text-white"; // Navy default
-  const brandYellow = "#F5C84C";
-  const brandBorder = "border-white/20";
-  const appUrl = 'https://app.scambomb.com';
-  const [isHowToOpen, setIsHowToOpen] = useState(false);
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map(({ q, a }) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: a.replace(/\n\n/g, ' '),
-      },
-    })),
-  };
-
   return (
-    <div className={`${base} antialiased`}>
-
-      {/* Hero */}
-      <section id="hero" className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute -top-24 right-[-10%] h-72 w-72 rounded-full blur-3xl" style={{ background: `${brandYellow}33` }} />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <h1 className="text-[2.35rem] leading-[1.1] sm:text-5xl sm:leading-tight font-extrabold">
-                Scam Checker for <span style={{ color: brandYellow }}>Families</span><br />
-                Know What's Real Before You Act.
-              </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
-                ScamBomb helps you know what&apos;s real, what&apos;s dangerous, and what to do next—while protecting your household with one membership for you and up to four additional family members, plus ongoing education, practical resources, and live support.
-              </p>
-              <div className="mt-7 text-center">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-lg mx-auto">
-                  <div>
-                    <a id="cta" href={appUrl} className="rounded-2xl px-6 py-4 text-lg font-semibold inline-block text-center w-full hover-lift btn-press" style={{ backgroundColor: brandYellow, color: "#0B1324" }}>
-                      Check a Suspicious Message
-                    </a>
-                  </div>
-
-                  <div>
-                    <a href="#platform" className="rounded-2xl px-6 py-4 border-2 text-lg font-semibold inline-block text-center w-full hover:bg-white/10 hover-lift btn-press" style={{ borderColor: brandYellow, color: brandYellow }}>
-                      Explore Family Protection
-                    </a>
-                  </div>
-                </div>
-              </div>
-              {/* <ul className="mt-6 space-y-2 text-sm text-white/75 max-w-xs mx-auto">
-                <li className="flex items-start gap-3"><span className="mt-0.5 flex-shrink-0 w-4 h-4"><Check /></span> No ads, no data selling</li>
-                <li className="flex items-start gap-3"><span className="mt-0.5 flex-shrink-0 w-4 h-4"><Check /></span> Works on phone or desktop</li>
-                <li className="flex items-start gap-3"><span className="mt-0.5 flex-shrink-0 w-4 h-4"><Check /></span> Clear, step-by-step guidance</li>
-                <li className="flex items-start gap-3"><span className="mt-0.5 flex-shrink-0 w-4 h-4"><Check /></span> Cancel anytime</li>
-              </ul> */}
-            </div>
-            <div>
-              <div className={`rounded-2xl border ${brandBorder} bg-white/5 p-4 sm:p-6`}>
-                <div className="text-xl font-semibold text-white/90 mb-3">Example message</div>
-                <div className="rounded-xl bg-white text-black p-4 sm:p-5 shadow-lg">
-                  <p className="text-lg leading-relaxed sm:text-xl">"URGENT! Your bank account has been locked. Click this link immediately to avoid permanent closure."</p>
-                </div>
-                <div className="mt-5 text-xl font-semibold text-white/90">ScamBomb analysis</div>
-                <div className="mt-1 rounded-xl border border-black/10 bg-black/20 p-4">
-                  <ul className="list-disc ml-5 space-y-4 text-lg leading-relaxed text-white/95">
-                    <li>Urgency tactic detected ("immediately").</li>
-                    <li>Suspicious link (domain doesn't match official site).</li>
-                    <li>Requests action outside official app/website.</li>
-                  </ul>
-                  <div className="mt-5 rounded-lg bg-[#0B1324] p-5 text-lg leading-relaxed" style={{ border: `1px dashed ${brandYellow}` }}>
-                    <p>
-                      <strong style={{ color: brandYellow }}>Do this:</strong> Ignore the link and open your bank's official app. If worried, call the number on the back of your card.
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-5 flex items-center justify-between gap-3">
-                  <span className="text-base text-white/75">Plain-English results in seconds</span>
-                  <a href={appUrl} className="inline-block rounded-xl px-5 py-3 text-base font-semibold" style={{ backgroundColor: brandYellow, color: "#0B1324" }}>
-                    Check a message →
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust bar */}
-      <section aria-label="Trust signals" className="border-y border-black/20" style={{ backgroundColor: brandYellow, color: "#0B1324" }}>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 grid sm:grid-cols-3 gap-4 text-center">
-          <TrustItem title="Privacy-first" text="We don't sell info to third parties. Ever." />
-          <TrustItem title="Human-friendly" text="No jargon. Clear next steps." />
-          <TrustItem title="Always improving" text="New scam patterns added monthly." />
-        </div>
-      </section>
-
-      {/* Which conversation? hook */}
-      <section className="border-y border-[#F5C84C]/30 bg-[#FDF8E8] text-[#0B1324]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div>
-              <p className="text-sm font-black uppercase tracking-[0.2em]">Which conversation?</p>
-              <h2 className="mt-4 text-3xl font-black uppercase tracking-tight sm:text-4xl">Which conversation would you rather have with someone you love?</h2>
-            </div>
-            <div className="space-y-6 text-lg leading-relaxed text-[#0B1324]">
-              <div className="rounded-2xl border border-[#0B1324]/10 bg-white p-6">
-                <p className="font-semibold text-[#0B1324]">“This seems strange—can we check it together?”</p>
-              </div>
-              <div className="rounded-2xl border border-[#0B1324]/10 bg-white p-6">
-                <p className="font-semibold text-[#0B1324]">“I sent the money. What do I do now?”</p>
-              </div>
-            </div>
-          </div>
-          <p className="mt-10 sm:mt-12 text-center text-2xl sm:text-3xl font-black text-[#0B1324]">
-            ScamBomb helps families have the first conversation.
-          </p>
-        </div>
-      </section>
-
-      {/* More than a scam checker */}
-      <section
-        id="platform"
-        className="relative py-16"
-        style={{
-          backgroundImage: "url('/ScamBomb-just-the-bomb.png')",
-          backgroundSize: '107px',
-          backgroundRepeat: 'repeat',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-        }}
-      >
-        <div className="absolute inset-0 bg-[#0B1324]/95 pointer-events-none"></div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HeaderEyebrow>More than a scam checker</HeaderEyebrow>
-          <h2 className="text-4xl sm:text-4xl font-bold">A Complete <span style={{ color: brandYellow }}>Family Protection</span> Platform</h2>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/85">
-            ScamBomb combines instant scam checking with ongoing education, monthly scam updates, printable family resources, live workshops, and practical senior technology guides. It gives older adults and the people who care about them a trusted place to turn before a suspicious situation becomes an expensive mistake.
-          </p>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-[#F5C84C] p-6 text-[#0B1324]">
-              <h3 className="text-lg font-black uppercase">Check Suspicious Messages</h3>
-              <p className="mt-3 leading-relaxed opacity-90">Paste or upload suspicious texts, emails, links, and screenshots and receive a calm, plain-English explanation of the warning signs and what to do next.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-[#F5C84C] p-6 text-[#0B1324]">
-              <h3 className="text-lg font-black uppercase">Stay Ahead of New Scams</h3>
-              <p className="mt-3 leading-relaxed opacity-90">Receive monthly updates covering emerging fraud tactics, AI-enabled scams, and simple protection tips that are easy to remember.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-[#F5C84C] p-6 text-[#0B1324]">
-              <h3 className="text-lg font-black uppercase">Protect the Whole Family</h3>
-              <p className="mt-3 leading-relaxed opacity-90">Use printable worksheets, checklists, and conversation guides to create shared family safety habits before a crisis occurs.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-[#F5C84C] p-6 text-[#0B1324]">
-              <h3 className="text-lg font-black uppercase">Learn Live</h3>
-              <p className="mt-3 leading-relaxed opacity-90">Attend monthly Zoom workshops featuring current scam examples, practical instruction, and live Q&A.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-[#F5C84C] p-6 text-[#0B1324]">
-              <h3 className="text-lg font-black uppercase">Get Help With Everyday Technology</h3>
-              <p className="mt-3 leading-relaxed opacity-90">Access step-by-step guides that help older adults work through common technology frustrations using printable, follow-along instructions.</p>
-            </div>
-            <div className="rounded-2xl border-2 border-[#F5C84C] bg-[#0B1324] p-6 text-center flex flex-col justify-center">
-              <h3 className="text-lg font-black uppercase text-[#F5C84C]">Protect the whole family</h3>
-              <p className="mt-3 text-sm text-white/70">One membership covers you plus up to four additional family members.</p>
-              <a href="#pricing" className="mt-4 inline-block text-[#F5C84C] underline underline-offset-4 hover:text-white">See membership options ↓</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What members receive */}
-      <section id="membership" className="border-y border-white/10 bg-white/[0.03]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <HeaderEyebrow>Ongoing family protection</HeaderEyebrow>
-            <h2 className="text-3xl sm:text-4xl font-bold">Useful help every month<span style={{ color: brandYellow }}>—not just when a suspicious message arrives</span></h2>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-black uppercase text-[#F5C84C]">Monthly Scam Update</h3>
-              <p className="mt-3 leading-relaxed text-white/80">A concise email covering current scams, new fraud tactics, and easy-to-remember protection tips.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-black uppercase text-[#F5C84C]">Printable Family Worksheet</h3>
-              <p className="mt-3 leading-relaxed text-white/80">A downloadable resource families can discuss, complete, print, and share.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-black uppercase text-[#F5C84C]">Live Monthly Workshop</h3>
-              <p className="mt-3 leading-relaxed text-white/80">A practical Zoom presentation with current examples, plain-English instruction, and live Q&A.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-black uppercase text-[#F5C84C]">Anytime Scam Checking</h3>
-              <p className="mt-3 leading-relaxed text-white/80">Members can analyze suspicious texts, emails, links, and screenshots whenever something feels wrong.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="text-lg font-black uppercase text-[#F5C84C]">Family Protection Library</h3>
-              <p className="mt-3 leading-relaxed text-white/80">Ongoing access to guides, checklists, conversation tools, and practical next steps.</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-[#F5C84C] p-6 text-[#0B1324] text-center flex flex-col justify-center">
-              <h3 className="text-lg font-black uppercase">Seniors get a discount</h3>
-              <p className="mt-3 text-sm opacity-80">Adults 60+ get the complete membership at a locked-in price.</p>
-              <a href="#pricing" className="mt-4 inline-block font-bold underline underline-offset-4">See senior pricing ↓</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How to use the app */}
-      <section id="how" aria-label="How to use ScamBomb app" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className={`rounded-2xl border ${brandBorder} bg-white/5 p-4 sm:p-6`}>
-          <button
-            type="button"
-            onClick={() => setIsHowToOpen((prev) => !prev)}
-            aria-expanded={isHowToOpen}
-            aria-controls="how-to-app-panel"
-            className="w-full text-left flex items-center justify-between gap-3"
-          >
-            <div className="flex items-center gap-3">
-              <span className="h-10 w-10 rounded-full bg-[#F5C84C] text-[#0B1324] text-lg font-extrabold flex items-center justify-center">?</span>
-              <div>
-                <h2 className="text-lg sm:text-xl font-extrabold tracking-[0.08em] uppercase">Get a Second Opinion in Seconds</h2>
-                <span className="text-sm text-white/50 md:hidden">(tap to open)</span>
-                <span className="text-sm text-white/50 hidden md:inline">(click to expand)</span>
-              </div>
-            </div>
-            <span className={`text-yellow-300 text-2xl transition-transform duration-300 ${isHowToOpen ? 'rotate-180' : ''}`} aria-hidden>
-              ⌄
-            </span>
-          </button>
-
-          <div
-            id="how-to-app-panel"
-            className={`grid overflow-hidden transition-all duration-300 ease-out ${isHowToOpen ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0'}`}
-          >
-            <div className="min-h-0">
-              <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch">
-                <QuickStep
-                  n={1}
-                  title="Copy or snap"
-                  text="Copy a suspicious text, SMS, or email — or just take/upload a picture."
-                />
-                <StepArrow />
-                <QuickStep
-                  n={2}
-                  title="Paste or upload"
-                  text="Paste it into the message area, or upload an image to extract the text."
-                />
-                <StepArrow />
-                <QuickStep
-                  n={3}
-                  title="Analyze"
-                  text="Run the check. It may trigger an EARLY ALERT if the message looks especially suspicious."
-                  highlight
-                />
-              </div>
-
-              <div className="mt-3">
-                <QuickResultStep
-                  n={4}
-                  title="Get notified in seconds"
-                  text="See fast, plain-English guidance on whether the message is a scam."
-                />
-              </div>
-
-              <div className="mt-5 flex justify-center">
-                <a
-                  href="https://youtube.com/shorts/9qaoWCxAu2s"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border-2 px-5 py-3 text-base font-semibold hover:bg-white/10 hover-lift btn-press"
-                  style={{ borderColor: brandYellow, color: brandYellow }}
-                  aria-label="See ScamBomb in action on YouTube"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-                    <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="2" />
-                    <path d="M10 9l5 3-5 3V9z" fill="currentColor" />
-                  </svg>
-                  See it in action
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="relative py-16" style={{ backgroundImage: "url('/SB-BG.png')", backgroundSize: "cover", backgroundAttachment: "fixed" }}>
-        {/* Heavy Overlay */}
-        <div className="absolute inset-0 bg-[#0B1324] opacity-80 pointer-events-none z-0"></div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HeaderEyebrow>Four ways to stay protected</HeaderEyebrow>
-          <h2 className="text-4xl sm:text-4xl font-bold">Scam Awareness for the <span style={{ color: brandYellow }}>Whole Family</span></h2>
-          <div className="mt-8 grid md:grid-cols-2 gap-6">
-            <div className="hover-lift"><Card title="Check suspicious messages" icon={<Check />}>Paste a text, email, website, or message and receive a calm, plain-English explanation.</Card></div>
-            <div className="hover-lift"><Card title="Learn about emerging scams" icon={<Check />}>Stay informed about AI voice cloning, phishing, fake tech support, investment scams, romance scams, and other evolving threats.</Card></div>
-            <div className="hover-lift"><Card title="Build shared family-protection habits" icon={<Check />}>Download printable guides, checklists, and conversation resources designed for seniors and the people who care about them.</Card></div>
-            <div className="hover-lift"><Card title="Receive ongoing education and live workshops" icon={<Check />}>Join monthly workshops, get timely scam updates, and access practical guidance as scams evolve.</Card></div>
-          </div>
-        </div>
-      </section>
-
-      {/* Demo CTA */}
-      <section id="demo" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className={`rounded-2xl border ${brandBorder} bg-white/5 p-6 lg:p-10 grid lg:grid-cols-2 gap-8 items-center`}>
+    <div className="bg-[#0B1324] text-white antialiased [&_h2]:normal-case [&_h3]:normal-case [&_section]:scroll-mt-24">
+      <section id="hero" className="relative overflow-hidden border-b border-white/10">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,200,76,0.09),transparent_60%)]" aria-hidden="true" />
+        <div className={wrapper + ' relative grid items-center gap-10 py-9 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:py-16'}>
           <div>
-            <h3 className="text-3xl font-bold">If You Get a <span style={{ color: brandYellow }}>Suspicious Message</span></h3>
-            <p className="mt-3 text-lg leading-relaxed text-white/85">Get a calm explanation in seconds, then explore the guidance and resources that help your family stay protected.</p>
-            <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <a href={appUrl} className="rounded-2xl px-6 py-4 text-lg font-semibold hover-lift btn-press" style={{ backgroundColor: brandYellow, color: "#0B1324" }}>Check a Suspicious Message</a>
-              <a href="#pricing" className="rounded-2xl px-6 py-4 border-2 text-lg font-semibold hover:bg-white/10 hover-lift btn-press" style={{ borderColor: brandYellow, color: brandYellow }}>
-                Explore Family Protection
-              </a>
-            </div>
-          </div>
-          <ul className="space-y-3 text-white/80">
-            <li className="flex items-start gap-3"><Check /> No email needed for demo</li>
-            <li className="flex items-start gap-3"><Check /> Works with screenshots</li>
-            <li className="flex items-start gap-3"><Check /> Share results with family in one click</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Authority */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className="rounded-2xl border border-yellow-300/30 bg-yellow-300/5 p-6 lg:p-10">
-          <HeaderEyebrow>Built on real scam investigations</HeaderEyebrow>
-          <h2 className="text-3xl sm:text-4xl font-bold">Knowledge You Can Use <span style={{ color: brandYellow }}>When It Matters</span></h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/85">
-            Every article, workshop, guide, and feature is built around scams that are actually targeting people today—not hypothetical examples. We explain what happened, why it worked, and how to protect yourself next time.
-          </p>
-          <div className="mt-8 border-t border-yellow-300/20 pt-8">
-            <h3 className="text-2xl font-bold">Why Trust the Verdict?</h3>
-            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-white/85">
-              It doesn&apos;t just say &apos;safe&apos; or &apos;scam&apos; and leave you to trust a verdict from a website you&apos;ve never heard of. It shows you why — the same way I&apos;d explain it if I were standing next to you.
+            <Eyebrow>Free scam prevention &amp; recovery guidance</Eyebrow>
+            <h1 className="max-w-3xl text-[2.45rem] leading-[1.09] font-extrabold tracking-tight sm:text-5xl lg:text-[3.65rem]">Not sure if it&apos;s a scam?<br/><span className="text-[#F5C84C]">Start here.</span></h1>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+              Got a suspicious text, email or phone call? Find calm, practical advice before you click, reply or send money. If you&apos;ve already responded, find your next safe step.
             </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#topics" className={primary}>Find help with a suspicious message <Icon name="arrow" className="ml-2 h-5 w-5 shrink-0" /></a>
+              <a href="#recovery" className={secondary}>I&apos;ve already clicked or paid</a>
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-white/75">Free public guides. No sign-up needed. <a id="cta" href={checkerUrl} className={textLink}>Try the optional scam checker.</a></p>
+          </div>
+          <aside className="rounded-2xl border border-[#F5C84C]/35 bg-[#172136] p-5 sm:p-7 shadow-xl shadow-black/15">
+            <div className="mb-5 flex items-center gap-3 border-b border-white/10 pb-4">
+              <span className="rounded-xl bg-[#F5C84C] p-2.5 text-[#0B1324]"><Icon name="shield" /></span>
+              <div><p className="text-xs font-bold tracking-widest text-[#F5C84C] uppercase">Start with these three steps</p><h2 className="mt-1 text-2xl font-bold">Before you act</h2></div>
+            </div>
+            <ol className="space-y-4">
+              {[
+                ['Pause.', 'Do not click, reply, or send money while you are unsure.'],
+                ['Check independently.', 'Use the real app or a phone number you already trust.'],
+                ['Take the next step.', 'If you shared financial information or paid, contact your bank or payment provider promptly.'],
+              ].map(([heading, copy], i) => <li key={heading} className="flex gap-3">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5C84C]/15 font-bold text-[#F5C84C]">{i+1}</span>
+                <div><p className="font-bold text-white">{heading}</p><p className="mt-1 text-base leading-relaxed text-white/80">{copy}</p></div>
+              </li>)}
+            </ol>
+            <p className="mt-5 border-t border-white/10 pt-4 text-sm text-white/75">You don&apos;t have to figure it out alone.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="topics" className={wrapper + ' py-12 sm:py-16'}>
+        <span id="features" className="block scroll-mt-24" />
+        <Eyebrow>Start here</Eyebrow>
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Choose your situation</h2>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/80">Find guidance by what happened, not by what you need to know about technology.</p>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {topics.map((topic) => <div key={topic.title} className="flex min-w-0 flex-col rounded-2xl border border-white/15 bg-[#131E32] p-5 sm:p-6">
+            <span className="mb-4 w-fit rounded-xl border border-[#F5C84C]/25 bg-[#F5C84C]/10 p-3 text-[#F5C84C]"><Icon name={topic.icon} /></span>
+            <h3 className="text-xl font-bold">{topic.title}</h3>
+            <p className="mb-4 mt-2 flex-1 text-base leading-relaxed text-white/80">{topic.copy}</p>
+            <a href={topic.href} className={textLink + ' inline-flex min-h-[44px] items-center gap-2'}>{topic.action}<Icon name="arrow" className="h-4 w-4 shrink-0" /></a>
+            {topic.extra && <a href={topic.extra.href} className={'inline-flex min-h-[44px] items-center text-sm text-white/85 underline underline-offset-4 hover:text-white ' + focus}>{topic.extra.label}</a>}
+          </div>)}
+        </div>
+      </section>
+
+      <section id="recovery" className="border-y border-[#F5C84C]/20 bg-[#101B2E]">
+        <div className={wrapper + ' py-12 sm:py-16'}>
+          <div className="grid items-end gap-4 lg:grid-cols-[1.4fr_0.6fr]">
+            <div>
+              <Eyebrow>Recovery help</Eyebrow>
+              <h2 className="text-3xl font-bold sm:text-4xl">Already responded? You can still take action.</h2>
+              <p className="mt-3 max-w-3xl text-lg leading-relaxed text-white/85">Scams are designed to fool people. Focus on the next step, not blaming yourself.</p>
+            </div>
+            <a href={recoveryUrl} className={textLink + ' lg:justify-self-end'}>FTC: What to do if you were scammed <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="mt-7 grid gap-4 lg:grid-cols-3">
+            <div className="rounded-2xl border border-white/15 bg-[#0B1324] p-5 sm:p-6"><Icon name="link" className="mb-3 h-7 w-7 text-[#F5C84C]" />
+              <h3 className="text-xl font-bold">Clicked a link or opened a file</h3>
+              <p className="mt-3 text-base leading-relaxed text-white/85">Close the page. If you suspect a download installed harmful software, update trusted security software and run a scan. If someone gained remote access, disconnect that device and seek trusted help.</p>
+              <a className={textLink + ' mt-4 block'} href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC phishing recovery guidance ↗</a>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-[#0B1324] p-5 sm:p-6"><Icon name="key" className="mb-3 h-7 w-7 text-[#F5C84C]" />
+              <h3 className="text-xl font-bold">Shared information or a code</h3>
+              <p className="mt-3 text-base leading-relaxed text-white/85">Contact affected accounts and your bank through known channels; change compromised or reused passwords from a trusted device. If identity information was exposed, use the official identity theft recovery planner.</p>
+              <a className={textLink + ' mt-4 block'} href="https://www.identitytheft.gov/">IdentityTheft.gov ↗</a>
+            </div>
+            <div className="rounded-2xl border border-[#F5C84C]/45 bg-[#0B1324] p-5 sm:p-6"><Icon name="wallet" className="mb-3 h-7 w-7 text-[#F5C84C]" />
+              <h3 className="text-xl font-bold">Sent money or noticed fraud</h3>
+              <p className="mt-3 text-base leading-relaxed text-white/85">Contact your bank or payment provider now using a trusted number. Ask whether the payment can be stopped or disputed. Keep relevant records. Recovery is not guaranteed.</p>
+              <a className={textLink + ' mt-4 block'} href={bankGuide}>Read our bank fraud recovery guide</a>
+            </div>
+          </div>
+          <div className="mt-6 flex flex-col items-start gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-base leading-relaxed text-white/85"><strong className="text-white">Report suspected fraud:</strong> After taking urgent protective steps, report the incident to the appropriate authority. Reports do not automatically recover money.</p>
+            <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row">
+              <a href="https://reportfraud.ftc.gov/" className={textLink}>ReportFraud.ftc.gov ↗</a>
+              <a href="https://www.ic3.gov/" className={textLink}>IC3.gov ↗</a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Community partnerships */}
-      <section id="partnerships" className="relative py-16" style={{ backgroundImage: "url('/SB-BG-2.png')", backgroundSize: "cover", backgroundAttachment: "fixed" }}>
-        <div className="absolute inset-0 bg-[#0B1324] opacity-80 pointer-events-none z-0"></div>
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-          <HeaderEyebrow>Community partnerships</HeaderEyebrow>
-          <h2 className="text-3xl sm:text-4xl font-bold">Bringing <span style={{ color: brandYellow }}>Scam Awareness</span> to Communities</h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/85">
-            ScamBomb partners with credit unions, libraries, retirement communities, senior centers, employers, and other community organizations to deliver workshops and educational programs that help protect the people they serve.
-          </p>
-          <a href="/contact" className="mt-7 inline-block rounded-2xl px-6 py-4 text-lg font-semibold hover-lift btn-press" style={{ backgroundColor: brandYellow, color: "#0B1324" }}>
-            Learn About Community Partnerships
-          </a>
+      <section id="blog" className={wrapper + ' py-12 sm:py-16'}>
+        <Eyebrow>From the ScamBomb blog</Eyebrow>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><h2 className="text-3xl font-bold sm:text-4xl">Latest guides &amp; alerts</h2><p className="mt-2 text-lg text-white/80">Real-world explanations, practical next steps, and sources.</p></div>
+          <Link href="/blog" className={textLink + ' inline-flex min-h-[44px] items-center gap-2'}>Browse all guides <Icon name="arrow" className="h-5 w-5" /></Link>
         </div>
-      </section>
-
-      {/* Pricing */}
-      <PricingSection />
-
-      {/* Testimonials */}
-      <section aria-label="What members say" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <HeaderEyebrow>What members say</HeaderEyebrow>
-        <div className="grid md:grid-cols-2 gap-6">
-          <Quote text="ScamBomb just worked again!" author="— G., Virginia" />
-          <Quote text="This is so cool, it's easy and fun" author="— T., Dallas" />
-        </div>
-      </section>
-
-      {/* Blog preview */}
-      <section
-        id="blog"
-        className="relative py-16"
-        style={{
-          backgroundImage: "url('/ScamBomb-just-the-bomb.png')",
-          backgroundSize: '107px',
-          backgroundRepeat: 'repeat',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-        }}
-      >
-        <div className="absolute inset-0 bg-[#0B1324]/95 pointer-events-none"></div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HeaderEyebrow>From the blog</HeaderEyebrow>
-
-          {/* Featured latest post */}
-          <div className="hover-lift mb-6">
-            <a href="/blog/bank-of-america-phishing-email" className="block rounded-2xl border border-yellow-300/30 bg-yellow-300/5 p-8 hover:bg-yellow-300/10 transition-colors group">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div className="flex-1">
-                  <div className="text-xs font-bold tracking-widest text-yellow-300/70 mb-3">GUIDE</div>
-                  <h3 className="text-2xl font-bold mb-3 group-hover:text-yellow-300 transition-colors">
-                    How to Spot a Bank of America Phishing Email
-                  </h3>
-                  <p className="text-white/70 mb-4 max-w-2xl">
-                    Received a suspicious Bank of America email? Learn how to verify it safely, spot phishing warning signs, report it, and protect your account if you already clicked.
-                  </p>
-                  <div className="flex flex-wrap gap-6 text-sm">
-                    <span className="text-white/50">October 14, 2026</span>
-                    <span className="flex items-center gap-2 text-yellow-300 font-semibold">
-                      Read the guide <span aria-hidden="true">→</span>
-                    </span>
-                  </div>
-                </div>
+        <div className="mt-7 grid gap-5 lg:grid-cols-2">
+          <article className="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#131E32]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden"><Image src="/blog/unexpected-package-qr-code-scam/unexpected-package-qr-code.jpg" fill sizes="(min-width: 1024px) 48vw, 90vw" alt="A package with a QR code insert, illustrating why an unexpected parcel deserves an independent check" className="object-cover" /></div>
+            <div className="flex flex-1 flex-col p-5 sm:p-7">
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#F5C84C]">Featured guide · Package scams</p>
+              <h3 className="text-2xl font-bold leading-tight sm:text-3xl">Got a package you didn&apos;t order? Don&apos;t scan the QR code.</h3>
+              <p className="mt-3 flex-1 text-base leading-relaxed text-white/80">Find out how to check an unexpected parcel, understand the warning signs, and respond if you already scanned a code.</p>
+              <Link href="/blog/unexpected-package-qr-code-scam" className={textLink + ' mt-5 inline-flex min-h-[44px] items-center gap-2'}>Read the package scam guide <Icon name="arrow" className="h-4 w-4" /></Link>
+            </div>
+          </article>
+          <div className="grid gap-4">
+            {latestGuides.map((item) => <article key={item.href} className="flex gap-4 rounded-2xl border border-white/15 bg-[#131E32] p-5 sm:p-6">
+              <span className="hidden h-fit shrink-0 rounded-xl bg-[#F5C84C]/10 p-3 text-[#F5C84C] sm:block"><Icon name={item.icon} /></span>
+              <div className="min-w-0 flex-1">
+                <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold tracking-wide"><span className="text-[#F5C84C]">{item.tag}</span><time className="text-white/65" dateTime={item.dateTime}>{item.date}</time></div>
+                <h3 className="text-lg font-bold sm:text-xl"><Link href={item.href} className={'hover:text-[#F5C84C] ' + focus}>{item.title}</Link></h3>
+                <p className="mt-2 text-base leading-relaxed text-white/80">{item.copy}</p>
+                <Link className={textLink + ' mt-2 inline-flex min-h-[44px] items-center gap-2'} href={item.href}>Read guide <Icon name="arrow" className="h-4 w-4" /></Link>
               </div>
-            </a>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="hover-lift"><PostCard tag="SCAM TRIAGE" title="Scam Triage File #003: Your Computer Is Infected" slug="scam-triage-file-003-your-computer-is-infected" excerpt="A real-world scareware cleanup: fake virus warnings, a hijacked browser permission, and the 8-step fix." /></div>
-            <div className="hover-lift"><PostCard tag="SCAM TRIAGE" title="Scam Triage File #002: She Heard Her Daughter Crying for Help" slug="she-heard-her-daughter-crying-ai-voice-clone-scam" excerpt="A Florida woman lost $15,000 to an AI voice clone scam — and every red flag was catchable." /></div>
-            <div className="hover-lift"><PostCard tag="SCAM TRIAGE" title="Scam Triage File #001: The Android That “Had 3 Viruses” — But Didn’t" slug="scam-triage-file-001-android-had-3-viruses-but-didnt" excerpt="Real incident: fake Android virus popups, Safe Mode diagnosis, and a 15-minute recovery." /></div>
-          </div>
-          <div className="mt-6">
-            <a href="/blog" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">Read all posts</a>
+            </article>)}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section id="faq" className="relative py-16" style={{ backgroundImage: "url('/SB-BG-2.png')", backgroundSize: "cover", backgroundAttachment: "fixed" }}>
-        {/* Heavy Overlay */}
-        <div className="absolute inset-0 bg-[#0B1324] opacity-70 pointer-events-none z-0"></div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl sm:text-4xl font-bold">Frequently Asked Questions</h2>
-          <dl className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0B1324] mt-8">
-            {faqItems.map((item, i) => (
-              <div key={i} className="p-6">
-                <dt className="text-xl font-semibold">{item.q}</dt>
-                <dd className="mt-3 text-lg leading-relaxed text-white/85" dangerouslySetInnerHTML={{ __html: item.a.split('\n\n').join('<br/><br/>') }}></dd>
+      <section id="free-resources" className="border-y border-white/10 bg-[#101B2E]">
+        <div className={wrapper + ' py-12 sm:py-16'}>
+          <Eyebrow>Free resources to save &amp; share</Eyebrow>
+          <h2 className="text-3xl font-bold sm:text-4xl">Put a scam safety reminder on the fridge.</h2>
+          <div className="mt-7 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+            <figure className="flex items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#0B1324] p-4 sm:p-6">
+              <Image src={checklistImage} alt="Is this text a scam? Four steps: pause, name the claim, check independently, and take the right next step." width={1080} height={1350} sizes="(min-width: 1024px) 36vw, 75vw" className="h-auto w-full max-w-[300px] rounded-md shadow-xl shadow-black/35" />
+            </figure>
+            <div className="flex flex-col justify-center rounded-2xl border border-white/15 bg-[#131E32] p-6 sm:p-8">
+              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#F5C84C]">Shareable quick reference</p>
+              <h3 className="text-2xl font-bold sm:text-3xl">Four steps before you act</h3>
+              <p className="mt-3 text-lg leading-relaxed text-white/85">Save this reminder beside your phone, send it to family, or print it. When a suspicious message arrives, slow down and verify together.</p>
+              <div className="mt-6 flex flex-wrap gap-3"><a href={checklistImage} download="scambomb-four-steps-before-you-act.png" className={primary}><Icon name="download" className="mr-2 h-5 w-5" />Save the graphic</a><a href={checklistImage} className={secondary} target="_blank" rel="noopener noreferrer">Open printable image ↗</a></div>
+              <p className="mt-4 text-sm text-white/65">Free. No email required.</p>
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <Link href="/career-scam-case-study" className={textLink}>Explore the career scam education kit</Link>
+                <p className="mt-2 text-sm text-white/75">Case study, community handouts and educational materials.</p>
+                <Link href="/resources" className={textLink + ' mt-4 inline-block'}>Browse the full resource library →</Link>
               </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <Script id="scambomb-homepage-schema" type="application/ld+json">
-        {JSON.stringify([faqSchema])}
-      </Script>
-
-      {/* Final CTA */}
-      <section className="border-t border-white/10 bg-white/[0.03]">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold">Help your family ask before they act.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/80">Give the people you love somewhere trustworthy to turn, practical protection they can use every month, and a calm second opinion when something does not feel right.</p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="https://app.scambomb.com/api/auth/redirect?plan=standard&billing=monthly" className="rounded-2xl px-8 py-4 text-lg font-semibold inline-block text-center hover-lift btn-press" style={{ backgroundColor: brandYellow, color: "#0B1324" }}>
-              Protect My Family
-            </a>
-            <a href={appUrl} className="rounded-2xl px-8 py-4 border-2 text-lg font-semibold inline-block text-center hover:bg-white/10 hover-lift btn-press" style={{ borderColor: brandYellow, color: brandYellow }}>
-              Try ScamBomb Free
-            </a>
+            </div>
           </div>
         </div>
       </section>
 
-
-    </div>
-  );
-}
-
-// ---- UI Helpers ----
-function HeaderEyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-base sm:text-sm font-semibold tracking-wider uppercase text-white/70 mb-2">{children}</p>
-  );
-}
-
-function Step({ n, title, text }: { n: number; title: string; text: string }) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-      <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-full flex items-center justify-center bg-white/10 border border-white/10 text-base font-semibold">{n}</div>
-        <h3 className="font-semibold text-lg sm:text-xl">{title}</h3>
-      </div>
-      <p className="mt-3 text-base leading-relaxed text-white/85">{text}</p>
-    </div>
-  );
-}
-
-function QuickStep({ n, title, text, highlight = false }: { n: number; title: string; text: string; highlight?: boolean }) {
-  return (
-    <div className={`rounded-2xl border p-4 sm:p-5 h-full ${highlight ? 'border-yellow-300/40 bg-yellow-300/10' : 'border-white/10 bg-white/5'}`}>
-      <div className="flex items-center gap-3">
-        <div className={`h-9 w-9 rounded-full flex items-center justify-center font-bold ${highlight ? 'bg-yellow-300 text-[#0B1324]' : 'bg-white/10 border border-white/10 text-white'}`}>
-          {n}
-        </div>
-        <h3 className="font-semibold text-lg sm:text-xl">{title}</h3>
-      </div>
-      <p className="mt-3 text-base sm:text-lg text-white/80 leading-relaxed">{text}</p>
-    </div>
-  );
-}
-
-function QuickResultStep({ n, title, text }: { n: number; title: string; text: string }) {
-  return (
-    <div className="rounded-2xl border border-yellow-300/40 bg-gradient-to-r from-yellow-300/15 to-white/5 p-4 sm:p-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full flex items-center justify-center font-bold bg-[#F5C84C] text-[#0B1324]">
-            {n}
+      <section id="our-story" className={wrapper + ' py-12 sm:py-16'}>
+        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-2xl border border-white/15 bg-[#131E32] p-6 sm:p-8">
+            <Eyebrow>Why ScamBomb exists</Eyebrow>
+            <h2 className="text-3xl font-bold">Real guidance. Clear next steps. No shame.</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/85">ScamBomb began after founder George Featherstone&apos;s father-in-law was scammed twice. The goal is simple: give families somewhere trustworthy to turn when a message feels wrong, without making anyone feel foolish for asking.</p>
+            <p className="mt-4 text-base leading-relaxed text-white/80">We aim to explain the warning signs, point to official sources, and help people make informed decisions. We are not a bank, a government agency or a service that recovers lost funds.</p>
+            <div className="mt-5 flex flex-wrap gap-5"><Link href="/about" className={textLink}>Read our story</Link><Link href="/author/george-featherstone" className={textLink}>Meet the founder</Link></div>
           </div>
-          <div>
-            <h3 className="font-semibold text-lg sm:text-xl">{title}</h3>
-            <p className="mt-1 text-base sm:text-lg text-white/85">{text}</p>
+          <div className="flex flex-col justify-center rounded-2xl border border-[#F5C84C]/35 bg-[#F5C84C]/[0.07] p-6 sm:p-8">
+            <Eyebrow>Optional email updates</Eyebrow>
+            <h2 className="text-3xl font-bold">Stay ahead of the next scam.</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/85">Get scam alerts and practical safety tips you can share with the people you care about.</p>
+            <a href={newsletterUrl} className={primary + ' mt-6 self-start'}>Subscribe to ScamBomb updates <Icon name="arrow" className="ml-2 h-5 w-5" /></a>
+            <p className="mt-3 text-sm text-white/65">Subscribing is optional. Public guides stay free.</p>
           </div>
         </div>
-        <div className="text-base font-semibold uppercase tracking-[0.14em] text-yellow-300">
-          Scam verdict fast
+        <section id="partnerships" className="mt-7 rounded-2xl border border-white/15 bg-white/[0.035] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+          <div className="max-w-3xl"><Eyebrow>Community education</Eyebrow><h2 className="text-2xl font-bold sm:text-3xl">Help your community recognize scams.</h2><p className="mt-3 text-base leading-relaxed text-white/80">Libraries, senior centers, caregivers and credit unions can share free ScamBomb educational material or ask about community education.</p></div>
+          <div className="mt-5 flex shrink-0 flex-col gap-3 sm:mt-0"><Link href="/credit-unions" className={secondary}>For credit unions</Link><Link href="/contact" className={textLink + ' text-center'}>Contact us about education</Link></div>
+        </section>
+      </section>
+
+      <section id="platform" className="border-y border-white/10 bg-[#101B2E]">
+        <div className={wrapper + ' py-10 sm:py-14'}>
+          <span id="how" className="block scroll-mt-24" />
+          <span id="demo" className="block scroll-mt-24" />
+          <div id="how-to-app-panel" className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+            <div><Eyebrow>Optional tools</Eyebrow><h2 className="text-3xl font-bold">Need a second opinion?</h2><p className="mt-3 max-w-3xl text-lg leading-relaxed text-white/85">The ScamBomb checker can help you assess a suspicious message or screenshot and suggest practical next steps. It cannot authenticate a sender or verify a transaction. Remove sensitive details before sharing anything and verify independently.</p></div>
+            <div className="flex flex-wrap items-center gap-3 lg:justify-end"><a href={checkerUrl} className={primary}>Try the scam checker</a><Link href="/extension" className={secondary}>Browser extension</Link><a href="https://youtube.com/shorts/9qaoWCxAu2s" className={textLink}>See how it works ↗</a></div>
+          </div>
         </div>
-      </div>
+      </section>
+      <div id="membership" className="scroll-mt-24"><PricingSection /></div>
+
+      <section id="faq" className="border-t border-white/10">
+        <div className={wrapper + ' py-12 sm:py-16'}>
+          <Eyebrow>Questions &amp; answers</Eyebrow>
+          <h2 className="text-3xl font-bold sm:text-4xl">Frequently asked questions</h2>
+          <div className="mt-6 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/15 bg-[#131E32]">
+            {faq.map((item) => <details key={item.q} className="group px-5 py-4 sm:px-7">
+              <summary className={'cursor-pointer list-none py-2 text-lg font-semibold flex items-center justify-between gap-4 ' + focus}>{item.q}<span aria-hidden="true" className="text-[#F5C84C] text-2xl group-open:rotate-45 transition-transform">+</span></summary>
+              <p className="pb-3 pt-2 text-base leading-relaxed text-white/85">{item.a}</p>
+            </details>)}
+          </div>
+          <p className="mt-5 text-sm text-white/75">For membership or site support, <Link href="/contact" className={textLink}>contact ScamBomb</Link> or read our <Link href="/terms" className={textLink}>Terms of Use</Link>.</p>
+        </div>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }} />
     </div>
-  );
-}
-
-function StepArrow() {
-  return (
-    <div className="hidden md:flex items-center justify-center text-yellow-300/80 text-2xl font-bold" aria-hidden>
-      →
-    </div>
-  );
-}
-
-function Card({ title, icon, children }: { title: string; icon?: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-[#F5C84C] p-5 text-[#0B1324]">
-      <div className="flex items-center gap-2">
-        <span aria-hidden>{icon}</span>
-        <h3 className="font-bold uppercase text-lg sm:text-xl">{title}</h3>
-      </div>
-      <p className="mt-2 text-base leading-relaxed opacity-90">{children}</p>
-    </div>
-  );
-}
-
-function PostCard({ tag, title, slug, excerpt }: { tag: string; title: string; slug: string; excerpt?: string }) {
-  return (
-    <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
-      <div className="text-sm font-semibold tracking-widest text-white/70">{tag}</div>
-      <h3 className="mt-3 text-xl font-semibold">{title}</h3>
-      <p className="mt-3 text-base leading-relaxed text-white/85">{excerpt || "Short, friendly explanations you can share with family or seniors you support."}</p>
-      <a href={`/blog/${slug}`} className="mt-4 inline-block rounded-lg border border-white/20 px-4 py-3 text-base hover:bg-white/10">Read</a>
-    </article>
-  );
-}
-
-function Quote({ text, author }: { text: string; author: string }) {
-  return (
-    <blockquote className="rounded-2xl border border-white/10 bg-white/5 p-6">
-      <p className="text-white/90">"{text}"</p>
-      <footer className="mt-3 text-white/70">{author}</footer>
-    </blockquote>
-  );
-}
-
-function TrustItem({ title, text }: { title: string; text: string }) {
-  return (
-    <div>
-      <div className="uppercase font-extrabold text-2xl sm:text-[1.75rem] leading-tight">{title}</div>
-      <div className="mt-1 text-base leading-relaxed text-black/80">{text}</div>
-    </div>
-  );
-}
-
-function Check() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-      <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Logo({ size = "md" }: { size?: "sm" | "md" }) {
-  const imgSize = size === "sm" ? "h-10 w-32" : "h-12 w-40";
-  return (
-    <div className="flex items-center gap-2" role="img" aria-label="ScamBomb logo">
-      <img
-        src="/logo.png"
-        alt="ScamBomb Logo"
-        className={`${imgSize} object-contain`}
-      />
-    </div>
-  );
+  )
 }

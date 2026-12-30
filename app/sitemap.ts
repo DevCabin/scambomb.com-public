@@ -22,7 +22,7 @@ const BLOG_POSTS: { slug: string; lastmod: string }[] = [
 ]
 
 const STATIC_PAGES: { path: string; lastmod: string }[] = [
-  { path: '', lastmod: '2026-10-07' },
+  { path: '', lastmod: '2026-12-30' },
   { path: '/about', lastmod: '2026-10-07' },
   { path: '/contact', lastmod: '2026-10-07' },
   { path: '/extension', lastmod: '2026-10-07' },
