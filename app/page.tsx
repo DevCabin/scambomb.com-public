@@ -407,7 +407,7 @@ export default function ScamBombLanding() {
                     How to Spot a Bank of America Phishing Email
                   </h3>
                   <p className="text-white/70 mb-4 max-w-2xl">
-                    A real Bank of America email comes from an @bankofamerica.com address and links only to bankofamerica.com. Here is the 60-second check, the lookalike domains to watch, and what to do if you clicked.
+                    Received a suspicious Bank of America email? Learn how to verify it safely, spot phishing warning signs, report it, and protect your account if you already clicked.
                   </p>
                   <div className="flex flex-wrap gap-6 text-sm">
                     <span className="text-white/50">October 14, 2026</span>

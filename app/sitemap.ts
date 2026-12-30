@@ -8,7 +8,7 @@ const BLOG_POSTS: { slug: string; lastmod: string }[] = [
   { slug: 'unexpected-package-qr-code-scam', lastmod: '2026-12-03' },
   { slug: 'area-code-suspicious-647-text-message', lastmod: '2026-11-16' },
   { slug: 'suspicious-email-paypal', lastmod: '2026-10-28' },
-  { slug: 'bank-of-america-phishing-email', lastmod: '2026-10-14' },
+  { slug: 'bank-of-america-phishing-email', lastmod: '2026-12-30' },
   { slug: 'sugar-daddy-scam-amazon-gift-card', lastmod: '2026-10-13' },
   { slug: 'how-to-talk-to-loved-one-being-scammed', lastmod: '2026-10-12' },
   { slug: 'how-to-spot-fake-bank-texts-in-30-seconds', lastmod: '2026-12-29' },

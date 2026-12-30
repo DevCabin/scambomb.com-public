@@ -40,10 +40,10 @@ const posts: Post[] = [
   {
     slug: 'bank-of-america-phishing-email',
     title: 'How to Spot a Bank of America Phishing Email',
-    description: 'A real Bank of America email comes from an @bankofamerica.com address and links only to bankofamerica.com. Here is the 60-second check, the lookalike domains to watch, and what to do if you clicked.',
+    description: 'Received a suspicious Bank of America email? Learn how to verify it safely, spot phishing warning signs, report it, and protect your account if you already clicked.',
     date: '2026-10-14',
     tag: 'GUIDE',
-    readTime: '9 min read'
+    readTime: '5 min read'
   },
   {
     slug: 'sugar-daddy-scam-amazon-gift-card',
